@@ -1,253 +1,190 @@
-const root = document.documentElement;
-const header = document.querySelector('.header');
-const menu = document.querySelector('#main-menu');
-const menuToggle = document.querySelector('.menu-toggle');
-const categoryMenu = document.querySelector('#category-menu');
-const categoryToggle = document.querySelector('.category-toggle');
-const languageButtons = [...document.querySelectorAll('[data-lang]')];
-const mobile = matchMedia('(max-width: 990px)');
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const dialog = document.querySelector('#catalog-dialog');
-const dialogContent = dialog.querySelector('.dialog-content');
-const hero = document.querySelector('.hero');
-const slides = [...hero.querySelectorAll('.slide')];
-const controls = hero.querySelector('.slider-controls');
-const dots = [...controls.querySelectorAll('[data-slide]')];
-const rotation = controls.querySelector('.slider-rotation');
-const status = controls.querySelector('.slide-status');
-let language = 'tr';
-let slideIndex = 0;
-let paused = reducedMotion.matches;
-let rotationTimer;
-let touch;
-let selectedLink;
+'use strict';
 
-function translate(key) {
-  return translations[language][key] ?? translations.tr[key];
+document.documentElement.classList.replace('no-js', 'js');
+const header = document.querySelector('.site-header');
+const topLink = document.querySelector('.back-top');
+const menu = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('.navigation');
+const mobile = matchMedia('(max-width: 900px)');
+
+function setMenu(open, restoreFocus = false) {
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? menu.dataset.close : menu.dataset.open);
+  navigation.classList.toggle('is-open', open);
+  if (restoreFocus) menu.focus();
 }
 
-function localizedText(record, field) {
-  return record[field + language.toUpperCase()] || record[field + 'TR'] || record[field + 'EN'];
-}
-
-function makeElement(tag, value) {
-  const node = document.createElement(tag);
-  if (value) node.textContent = value;
-  return node;
-}
-
-function createProductCard(product) {
-  const article = makeElement('article');
-  if (product.id) article.dataset.productId = product.id;
-  const name = localizedText(product, 'name');
-  article.append(makeElement('h4', name));
-  const description = localizedText(product, 'description');
-  if (description) article.append(makeElement('p', description));
-  if (product.images?.length) {
-    const images = makeElement('div');
-    images.className = 'product-images';
-    for (const source of product.images) {
-      const image = makeElement('img');
-      image.src = source;
-      image.alt = name ?? '';
-      image.loading = 'lazy';
-      images.append(image);
-    }
-    article.append(images);
-  }
-  if (product.specifications?.length) {
-    const specifications = makeElement('dl');
-    for (const specification of product.specifications) {
-      const label = localizedText(specification, 'label');
-      const value = localizedText(specification, 'value');
-      if (label && value) specifications.append(makeElement('dt', label), makeElement('dd', value));
-    }
-    if (specifications.childElementCount) article.append(makeElement('h5', translate('specs')), specifications);
-  }
-  if (product.videoUrl) {
-    const video = makeElement('a', translate('watch'));
-    video.href = product.videoUrl;
-    video.className = 'detail-back';
-    article.append(video);
-  }
-  return article;
-}
-
-function setLanguage(next) {
-  language = translations[next] ? next : 'tr';
-  root.lang = language;
-  document.title = translate('title');
-  document.querySelector('meta[name="description"]').content = translate('description');
-  document.querySelector('meta[property="og:title"]').content = translate('title');
-  document.querySelector('meta[property="og:description"]').content = translate('description');
-  document.querySelectorAll('[data-i18n]').forEach(node => { node.textContent = translate(node.dataset.i18n); });
-  document.querySelectorAll('[data-label]').forEach(node => node.setAttribute('aria-label', translate(node.dataset.label)));
-  document.querySelectorAll('[data-country]').forEach(node => { node.textContent = language === 'tr' ? 'Türkiye' : 'Turkey'; });
-  languageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === language)));
-  document.querySelectorAll('[data-products]').forEach(container => {
-    container.replaceChildren(...products.filter(record => record.category === container.dataset.products).map(createProductCard));
-  });
-  status.textContent = translate(dots[slideIndex].dataset.label);
-  try { localStorage.setItem('kayabas-language', language); } catch { /* Storage is optional. */ }
-}
-
-function setCategoryMenu(open) {
-  categoryMenu.hidden = !open;
-  categoryToggle.setAttribute('aria-expanded', String(open));
-}
-
-function setMenu(open) {
-  menu.classList.toggle('open', open);
-  menuToggle.setAttribute('aria-expanded', String(open));
-  menuToggle.dataset.label = open ? 'closeMenu' : 'menu';
-  menuToggle.setAttribute('aria-label', translate(menuToggle.dataset.label));
-  if (!open) setCategoryMenu(false);
-}
-
-function updateNavigation() {
-  const links = [...menu.querySelectorAll(':scope > a:not(.quote), .nav-group > a')];
-  const hash = location.hash;
-  const active = links.find(link => link.hash === hash)
-    ?? (hash.startsWith('#kategori-') ? links.find(link => link.hash === '#makineler') : links[0]);
-  links.forEach(link => link.removeAttribute('aria-current'));
-  active?.setAttribute('aria-current', 'location');
-}
-
-function openCategory(link) {
-  const detail = document.querySelector(link.hash);
-  if (!detail || typeof dialog.showModal !== 'function') return false;
-  selectedLink = link.closest('#category-menu') ? (mobile.matches ? menuToggle : categoryToggle) : link;
-  dialogContent.replaceChildren(...[...detail.children].map(child => child.cloneNode(true)));
-  dialogContent.querySelector('h3').id = 'dialog-title';
-  dialogContent.querySelector('.detail-copy > .detail-back').remove();
-  dialog.showModal();
-  dialog.querySelector('.dialog-close').focus();
-  return true;
-}
-
-function closeCategory() {
-  dialog.close();
-  selectedLink?.focus({preventScroll:true});
-}
-
-
-menuToggle.hidden = false;
-categoryToggle.hidden = false;
-document.querySelector('.language').hidden = false;
-menuToggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
-categoryToggle.addEventListener('click', () => setCategoryMenu(categoryMenu.hidden));
-mobile.addEventListener('change', () => setMenu(false));
-window.addEventListener('hashchange', updateNavigation);
-updateNavigation();
-header.addEventListener('keydown', event => {
-  if (event.key !== 'Escape') return;
-  if (!categoryMenu.hidden) {
-    setCategoryMenu(false);
-    categoryToggle.focus();
-  } else if (menu.classList.contains('open')) {
-    setMenu(false);
-    menuToggle.focus();
-  }
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') === 'false'));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') setMenu(false, true);
 });
 document.addEventListener('click', event => {
-  if (!categoryMenu.hidden && !event.target.closest('.nav-group')) setCategoryMenu(false);
-  const link = event.target.closest('a');
-  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  if (link.closest('#main-menu')) setMenu(false);
-  if (link.hash.startsWith('#kategori-') && openCategory(link)) {
-    event.preventDefault();
-  } else if (link.closest('#main-menu') && mobile.matches && link.hash) {
-    const destination = document.querySelector(link.hash);
-    destination?.setAttribute('tabindex','-1');
-    destination?.focus({preventScroll:true});
-  }
+  if (!header.contains(event.target) && menu.getAttribute('aria-expanded') === 'true') setMenu(false);
 });
-dialog.querySelector('.dialog-close').addEventListener('click', closeCategory);
-dialog.addEventListener('cancel', event => { event.preventDefault(); closeCategory(); });
-dialog.addEventListener('click', event => { if (event.target === dialog) closeCategory(); });
-languageButtons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
-
-function showSlide(next) {
-  slideIndex = (next + slides.length) % slides.length;
-  slides.forEach((slide, index) => slide.classList.toggle('active', index === slideIndex));
-  dots.forEach((dot, index) => {
-    if (index === slideIndex) dot.setAttribute('aria-current','true');
-    else dot.removeAttribute('aria-current');
-  });
-  status.textContent = translate(dots[slideIndex].dataset.label);
-}
-
-function scheduleRotation() {
-  clearInterval(rotationTimer);
-  if (!paused && !document.hidden) rotationTimer = setInterval(() => showSlide(slideIndex + 1), 6000);
-}
-
-function setPaused(value) {
-  paused = value;
-  rotation.textContent = paused ? '▶' : 'Ⅱ';
-  rotation.dataset.label = paused ? 'play' : 'pause';
-  rotation.setAttribute('aria-label', translate(rotation.dataset.label));
-  status.setAttribute('aria-live', paused ? 'polite' : 'off');
-  scheduleRotation();
-}
-
-function moveSlide(next) {
-  setPaused(true);
-  showSlide(next);
-}
-
-controls.hidden = false;
-showSlide(0);
-setPaused(paused);
-controls.addEventListener('click', event => {
-  const button = event.target.closest('button');
-  if (!button) return;
-  if (button === rotation) setPaused(!paused);
-  else if (button.hasAttribute('data-slide')) moveSlide(Number(button.dataset.slide));
-  else moveSlide(slideIndex + Number(button.dataset.step));
+header.addEventListener('focusout', event => {
+  if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
 });
-controls.addEventListener('keydown', event => {
-  if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+mobile.addEventListener('change', () => setMenu(false));
+
+function updateScroll() {
+  header.classList.toggle('scrolled', scrollY > 30);
+  topLink.classList.toggle('is-visible', scrollY > 480);
+}
+updateScroll();
+window.addEventListener('scroll', updateScroll, { passive: true });
+topLink.addEventListener('click', event => {
   event.preventDefault();
-  moveSlide(slideIndex + (event.key === 'ArrowRight' ? 1 : -1));
+  document.querySelector('.brand').focus({ preventScroll: true });
+  window.scrollTo({ top: 0 });
 });
-hero.addEventListener('touchstart', event => {
-  const point = event.touches[0];
-  touch = {x:point.clientX,y:point.clientY};
-}, {passive:true});
-hero.addEventListener('touchcancel', () => { touch = undefined; });
-hero.addEventListener('touchend', event => {
-  if (!touch) return;
-  const point = event.changedTouches[0];
-  const x = point.clientX - touch.x;
-  const y = point.clientY - touch.y;
-  if (Math.abs(x)>48 && Math.abs(x)>Math.abs(y)*1.5) moveSlide(slideIndex + (x<0 ? 1 : -1));
-  touch = undefined;
-}, {passive:true});
-document.addEventListener('visibilitychange', scheduleRotation);
-reducedMotion.addEventListener('change', event => { if (event.matches) setPaused(true); });
 
-const gallery = [...document.querySelectorAll('.gallery-media figure')];
-for (const video of galleryVideos) {
-  const slot = gallery[video.slot - 1];
-  if (!slot || !video.url) continue;
-  const link = makeElement('a');
-  link.href = video.url;
-  link.className = 'button';
-  link.dataset.i18n = 'watch';
-  slot.append(link);
-}
-let initialLanguage = 'tr';
-try { initialLanguage = localStorage.getItem('kayabas-language') || 'tr'; } catch { /* Storage is optional. */ }
-setLanguage(initialLanguage);
-
-if ('IntersectionObserver' in window && !reducedMotion.matches) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('entering');
-      observer.unobserve(entry.target);
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+if ('IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add('appeared');
+      reveal.unobserve(target);
     }
-  }, {threshold:.15});
-  document.querySelectorAll('.card').forEach(card => observer.observe(card));
+  }, { threshold: .13 });
+  document.querySelectorAll('[data-reveal]').forEach(element => reveal.observe(element));
+}
+
+function withSwipe(element, move) {
+  let start;
+  element.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  element.addEventListener('touchcancel', () => { start = null; });
+  element.addEventListener('touchend', event => {
+    if (!start) return;
+    const { clientX, clientY } = event.changedTouches[0];
+    const distance = clientX - start.clientX;
+    if (Math.abs(distance) > 45 && Math.abs(distance) > Math.abs(clientY - start.clientY) * 1.35) {
+      move(distance < 0 ? 1 : -1);
+    }
+    start = null;
+  }, { passive: true });
+}
+
+const hero = document.querySelector('[data-hero]');
+if (hero) {
+  const slides = JSON.parse(hero.querySelector('[data-hero-data]').textContent);
+  const pictures = [...hero.querySelectorAll('.hero-picture')];
+  const buttons = [...hero.querySelectorAll('[data-slide]')];
+  const copy = hero.querySelector('[data-hero-copy]');
+  const headline = hero.querySelector('[data-headline]');
+  const accent = hero.querySelector('[data-accent]');
+  const lead = hero.querySelector('[data-lead]');
+  const primary = hero.querySelector('[data-primary]');
+  const pauseButton = hero.querySelector('[data-pause-button]');
+  const pauseIcon = pauseButton.querySelector('svg:first-child');
+  const playIcon = pauseButton.querySelector('svg:last-child');
+  let index = 0;
+  let playing = !motion.matches;
+  let timer;
+  let onScreen = true;
+
+  function select(next) {
+    index = (next + slides.length) % slides.length;
+    const slide = slides[index];
+    headline.textContent = slide.headline;
+    accent.textContent = slide.accent;
+    lead.textContent = slide.lead;
+    primary.href = slide.href;
+    primary.querySelector('span').textContent = slide.cta;
+    pictures.forEach((picture, i) => picture.classList.toggle('is-active', index === i));
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(index === i)));
+    copy.classList.remove('is-entering');
+    requestAnimationFrame(() => requestAnimationFrame(() => copy.classList.add('is-entering')));
+  }
+
+  function schedule() {
+    clearInterval(timer);
+    if (playing && onScreen && !document.hidden && (!hero.matches(':focus-within') || pauseButton === document.activeElement)) {
+      timer = setInterval(() => select(index + 1), 7600);
+    }
+  }
+
+  function play(active) {
+    playing = active;
+    pauseButton.setAttribute('aria-label', active ? hero.dataset.pause : hero.dataset.play);
+    pauseIcon.toggleAttribute('hidden', !active);
+    playIcon.toggleAttribute('hidden', active);
+    schedule();
+  }
+
+  function selectManually(next) {
+    select(next);
+    play(false);
+  }
+
+  buttons.forEach((button, i) => button.addEventListener('click', () => selectManually(i)));
+  hero.querySelector('.hero-steps').addEventListener('keydown', event => {
+    const current = buttons.indexOf(event.target);
+    if (current < 0) return;
+    const choices = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: slides.length - 1 };
+    if (!Object.hasOwn(choices, event.key)) return;
+    event.preventDefault();
+    selectManually(choices[event.key]);
+    buttons[index].focus();
+  });
+  pauseButton.addEventListener('click', () => play(!playing));
+  document.addEventListener('visibilitychange', schedule);
+  hero.addEventListener('focusin', schedule);
+  hero.addEventListener('focusout', () => requestAnimationFrame(schedule));
+  motion.addEventListener('change', event => { if (event.matches) play(false); });
+  withSwipe(hero, step => selectManually(index + step));
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting && entry.intersectionRatio > .22;
+      schedule();
+    }, { threshold: .23 }).observe(hero);
+  }
+  play(playing);
+}
+
+const filters = [...document.querySelectorAll('[data-filter]')];
+if (filters.length) {
+  const cards = [...document.querySelectorAll('[data-category],[data-category-products]')];
+  for (const filter of filters) {
+    filter.addEventListener('click', () => {
+      const selected = filter.dataset.filter;
+      filters.forEach(button => button.setAttribute('aria-pressed', String(filter === button)));
+      cards.forEach(card => {
+        card.hidden = selected !== 'all' && (card.dataset.category || card.dataset.categoryProducts) !== selected;
+      });
+    });
+  }
+}
+
+const gallery = document.querySelector('[data-gallery]');
+if (gallery) {
+  const cards = [...gallery.querySelectorAll('[data-gallery-card]')];
+  const dots = [...gallery.querySelectorAll('[data-gallery-select]')];
+  const announcement = gallery.querySelector('[data-gallery-announcement]');
+  let index = 0;
+
+  function show(next, announce = true) {
+    index = (next + cards.length) % cards.length;
+    cards.forEach((card, i) => {
+      const offset = (i - index + cards.length) % cards.length;
+      card.dataset.position = ['current', 'next', 'prev'][offset];
+      card.inert = offset !== 0;
+      dots[i].setAttribute('aria-pressed', String(offset === 0));
+    });
+    if (announce) announcement.textContent = `${index + 1} / ${cards.length} · ${dots[index].ariaLabel}`;
+  }
+
+  gallery.querySelector('[data-gallery-prev]').addEventListener('click', () => show(index - 1));
+  gallery.querySelector('[data-gallery-next]').addEventListener('click', () => show(index + 1));
+  dots.forEach((button, i) => button.addEventListener('click', () => show(i)));
+  gallery.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    show(index + (event.key === 'ArrowLeft' ? -1 : 1));
+    if (dots.includes(event.target) || event.target.closest('.gallery-card')) dots[index].focus();
+  });
+  withSwipe(gallery.querySelector('.gallery-stage'), step => show(index + step));
+  show(0, false);
 }
