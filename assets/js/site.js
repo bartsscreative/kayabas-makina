@@ -1,6 +1,5 @@
 'use strict';
 
-document.documentElement.classList.replace('no-js', 'js');
 const header = document.querySelector('.site-header');
 const topLink = document.querySelector('.back-top');
 const menu = document.querySelector('.menu-toggle');
@@ -85,18 +84,43 @@ if (hero) {
   let timer;
   let onScreen = true;
 
+  function preparePicture(position) {
+    const picture = pictures[position];
+    const deferred = picture.querySelector('template');
+    if (deferred) deferred.replaceWith(deferred.content);
+    return picture.querySelector('img');
+  }
+
+  let activeIndex = 0;
+  let selectionId = 0;
+
   function select(next) {
     index = (next + slides.length) % slides.length;
-    const slide = slides[index];
-    headline.textContent = slide.headline;
-    accent.textContent = slide.accent;
-    lead.textContent = slide.lead;
-    primary.href = slide.href;
-    primary.querySelector('span').textContent = slide.cta;
-    pictures.forEach((picture, i) => picture.classList.toggle('is-active', index === i));
-    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(index === i)));
-    copy.classList.remove('is-entering');
-    requestAnimationFrame(() => requestAnimationFrame(() => copy.classList.add('is-entering')));
+    const position = index;
+    const requestId = ++selectionId;
+    const img = preparePicture(position);
+
+    function activate() {
+      if (requestId !== selectionId || position === activeIndex) return;
+      activeIndex = position;
+      const slide = slides[position];
+      headline.textContent = slide.headline;
+      accent.textContent = slide.accent;
+      lead.textContent = slide.lead;
+      primary.href = slide.href;
+      primary.querySelector('span').textContent = slide.cta;
+      pictures.forEach((picture, i) => picture.classList.toggle('is-active', position === i));
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(position === i)));
+      copy.classList.remove('is-entering');
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (requestId === selectionId) copy.classList.add('is-entering');
+      }));
+    }
+
+    if (img.complete && img.naturalWidth > 0) activate();
+    else img.decode().then(activate, () => {
+      if (requestId === selectionId) index = activeIndex;
+    });
   }
 
   function schedule() {

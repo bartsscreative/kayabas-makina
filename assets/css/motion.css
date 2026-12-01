@@ -1,0 +1,122 @@
+/* Display scaling is independent from the byte-identical catalogue images. */
+.machine-card[data-model="KCE-400"], .machine-main-photo[data-model="KCE-400"] { --photo-scale: 1; }
+.machine-card[data-model="KTM-150"] { --photo-scale: 1.25; }
+.machine-card[data-model="KCA-150"] { --photo-scale: 1.4; }
+.machine-main-photo[data-model="KTM-150"] { --photo-scale: 1.20; }
+.machine-main-photo[data-model="KCA-150"] { --photo-scale: 1.32; }
+.machine-card-photo, .machine-main-photo { overflow: clip; }
+.machine-card-photo img { transform: scale(calc(var(--photo-scale, 1) * var(--photo-hover, 1))); }
+.machine-main-photo img { transform: scale(var(--photo-scale, 1)); }
+.machine-main-photo span { position: relative; }
+.machine-card > a { position: relative; }
+.machine-card > a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.machine-card > a:is(:hover,:focus-visible)::after { transform: scaleX(1); }
+.machine-card > a:focus-visible { outline-offset: 4px; }
+.machine-card-link svg, a.button svg { flex-shrink: 0; }
+
+.machine-intro.section, .machine-tech-layout.section, .machine-related.section {
+  padding-block: clamp(80px, 6vw, 112px);
+}
+.machine-library.section { padding-block: clamp(50px, 4.2vw, 76px); }
+.machine-intro .machine-code { font-size: .98rem; }
+.machine-intro h1 { font-size: clamp(2.4rem, 3.95vw, 4.8rem); line-height: 1.07; margin-block: 8px 22px; }
+.machine-intro-copy h2 { color: var(--blue); font-size: 1.13rem; }
+.machine-key-data { margin-block: 24px; }
+.machine-key-data dt { color: var(--muted); }
+.machine-key-data dd { font-size: clamp(1.1rem, 1.4vw, 1.32rem); }
+
+.machine-tech-layout { background: var(--paper); }
+.machine-tech-layout > .layout {
+  display: grid;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  align-items: start;
+  gap: clamp(26px, 5vw, 90px);
+}
+.machine-tech-layout h2 { font-size: clamp(1.9rem, 2.65vw, 3.2rem); margin-bottom: clamp(20px, 2.5vw, 38px); }
+.machine-capacity { margin-top: 14px; padding: 14px 16px; border-inline-start: 2px solid var(--blue); }
+.machine-capacity a { color: var(--blue); font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+.drawing-tabs { display: flex; flex-wrap: wrap; gap: 0 15px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+.drawing-tabs [role="tab"] { min-height: 44px; border: 0; border-bottom: 2px solid transparent; background: transparent; padding: 6px 3px; text-align: left; }
+.drawing-tabs [aria-selected="true"] { color: var(--blue); border-bottom-color: var(--blue); font-weight: 800; }
+.drawing-selection .drawing-grid { grid-template-columns: minmax(0,1fr); gap: 18px; }
+.drawing-selection figure { max-width: none; }
+.drawing-selection figure > a { background: var(--white); padding: clamp(10px, 1.7vw, 24px); gap: 6px; }
+.drawing-selection figure img { height: clamp(310px, 34vw, 510px); max-height: none; object-fit: contain; }
+.drawing-selection figcaption { font-size: .88rem; }
+.drawing-selection figcaption p { color: var(--muted); font-weight: 750; }
+.drawing-selection figcaption div { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.catalogue-file { display: flex; align-items: start; gap: 13px; }
+.catalogue-file h3 + .machine-code { margin-top: 5px; }
+.catalogue-file p:empty { display: none; }
+.pdf-icon { display: grid; place-items: center; width: 44px; height: 47px; background: var(--white); border: 1px solid var(--line); color: var(--blue); flex: none; font-size: .72rem; font-weight: 800; }
+.machine-library h2 { margin-bottom: 16px; }
+.machine-library .catalogue-entry { padding-block: 17px; }
+.machine-library .catalogue-entry .actions { margin-top: 0; }
+.machine-related .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.machine-related .section-heading { margin-bottom: clamp(22px,3vw,45px); }
+.machine-gallery .gallery-card[data-position="current"] { opacity: 1; }
+.machine-gallery .gallery-card img { object-fit: contain; transform: none; }
+.machine-gallery .gallery-card[data-position="next"], .machine-gallery .gallery-card[data-position="prev"] { opacity: .77; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-picture { transition: opacity .62s cubic-bezier(.22,.7,.25,1); }
+  .hero-picture img { transform: scale(1.022); transition: transform 4.2s ease-out; }
+  .hero-picture.is-active img { transform: scale(1); }
+  .hero-steps button { transition: background-color .36s ease, color .36s ease; }
+  .hero-copy.is-entering { animation: none; }
+  .hero-copy.is-entering h1 { animation: motion-enter .55s ease-out; }
+  .hero-copy.is-entering > p { animation: motion-enter .48s .08s ease-out both; }
+  .hero-copy.is-entering .actions { animation: motion-fade .38s .16s ease-out both; }
+  .section-heading.appeared, .machine-intro-copy.appeared { animation: motion-enter .55s ease-out both; }
+  .machine-card.appeared { animation: machine-card-enter .46s ease-out both; animation-delay: calc(var(--card-order, 0) * 65ms); }
+  .machine-card-photo img, .machine-card-link svg, .machine-card > a::after { transition: transform .38s ease; }
+  .machine-card > a:focus-visible .machine-card-link svg { transform: translate(2px,-2px); }
+  .timeline.appeared { position: relative; animation: none; }
+  .timeline.appeared li { border-color: transparent; }
+  .timeline.appeared::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: #ffffff56; transform-origin: left; animation: motion-line .66s ease-out both; }
+  .site-header { transition: background-color .32s ease; }
+  a.button svg { transition: transform .33s ease; }
+  a.button:focus-visible svg { transform: translateX(2px); }
+  .js .machine-gallery .gallery-card { transition: transform .52s cubic-bezier(.22,.68,.26,1), opacity .42s ease; }
+  @keyframes motion-enter { from { transform: translateY(20px); opacity: .15; } }
+  @keyframes motion-fade { from { opacity: .1; } }
+  @keyframes machine-card-enter { from { transform: translateY(12px); opacity: .38; } }
+  @keyframes motion-line { from { transform: scaleX(0); } }
+  @keyframes motion-line-vertical { from { transform: scaleY(0); } }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .machine-card > a:hover { --photo-hover: 1.04; }
+  .machine-card > a:hover .machine-card-link svg { transform: translate(2px,-2px); }
+  a.button:hover svg { transform: translateX(2px); }
+}
+@media (max-width: 768px) {
+  .machine-tech-layout > .layout { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 640px) {
+  .machine-intro.section, .machine-tech-layout.section, .machine-related.section { padding-block: 52px; }
+  .machine-library.section { padding-block: 43px; }
+  .machine-related .product-grid { grid-template-columns: minmax(0,1fr); }
+  .drawing-selection figure img { height: clamp(260px, 88vw, 370px); }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .timeline.appeared::before { inset: 0 auto 0 4px; width: 1px; height: auto; transform-origin: top; animation-name: motion-line-vertical; }
+}
+
+@media (min-width: 1000px) and (max-width: 2450px) {
+  .machine-gallery .gallery-card[data-position="prev"] img { object-position: 86% center; }
+  .machine-gallery .gallery-card[data-position="next"] img { object-position: 14% center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .machine-gallery .gallery-card img { transition: object-position .52s ease; }
+}
+@media (max-width: 640px) {
+  .machine-main-photo[data-model="KCA-150"] { --photo-scale: 1.22; }
+}

@@ -1,0 +1,76 @@
+
+.machine-card { background: var(--white); }
+.machine-card > a { display: grid; height: 100%; grid-template-rows: auto 1fr; }
+.machine-card-photo { padding: clamp(14px, 2.4vw, 38px); background: #fafbfc; }
+.machine-card-photo img { width: 100%; height: clamp(230px, 24vw, 370px); object-fit: contain; }
+.machine-card-text { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; padding: 21px 24px 25px; }
+.machine-code { color: var(--blue); font-weight: 800; letter-spacing: .05em; }
+.machine-card-text h3 { margin-bottom: 6px; }
+.machine-card-link { display: inline-flex; gap: 7px; align-items: center; color: var(--blue); font-weight: 800; margin-top: auto; }
+.machine-card a:hover .machine-card-link { text-decoration: underline; text-underline-offset: 4px; }
+
+.machine-breadcrumb { padding-block: calc(var(--header) + 25px) 24px; background: var(--navy); color: var(--white); }
+.machine-breadcrumb .breadcrumb { margin: 0; }
+.machine-intro { background: var(--white); }
+.machine-intro-grid { display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr); gap: clamp(28px, 6vw, 105px); align-items: center; }
+.machine-intro h1 { font-size: clamp(2.4rem, 4vw, 4.65rem); margin-block: 6px 23px; overflow-wrap: break-word; }
+.machine-intro-copy h2 { font-size: 1.3rem; letter-spacing: -.025em; margin-bottom: 9px; }
+.machine-intro-copy > p:not(.machine-code) { max-width: 54ch; }
+.machine-intro-copy .actions, .catalogue-entry .actions { margin-top: 19px; }
+.machine-main-photo, .drawing-grid figure > a { display: grid; align-items: center; justify-items: center; gap: 12px; padding: clamp(16px, 3vw, 45px); background: var(--paper); }
+.machine-main-photo img { width: 100%; height: clamp(315px, 38vw, 550px); object-fit: contain; }
+.machine-main-photo > span, .drawing-grid figure > a > span { color: var(--blue); font-weight: 800; font-size: .9rem; }
+.machine-main-photo:hover > span, .drawing-grid figure > a:hover > span { text-decoration: underline; }
+.machine-key-data { display: flex; flex-wrap: wrap; gap: 14px 30px; padding-block: 16px; border-block: 1px solid var(--line); margin-block: 22px; }
+.machine-key-data dt { font-size: .9rem; }
+.machine-key-data dd { margin: 4px 0 0; color: var(--blue); font-weight: 800; }
+
+.machine-technical, .machine-library { background: var(--paper); }
+.machine-technical h2, .machine-drawings h2, .machine-library h2 { margin-bottom: clamp(22px, 3vw, 44px); }
+.machine-table { border-collapse: collapse; width: min(100%, 940px); background: var(--white); }
+.machine-table th, .machine-table td { padding: 13px clamp(12px, 2vw, 24px); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.machine-table th { width: 43%; color: var(--blue); font-weight: 800; }
+.machine-capacity { margin-top: 24px; max-width: 940px; padding: 18px 23px; border-inline-start: 3px solid var(--red); background: var(--white); }
+.machine-capacity h3 { font-size: 1.06rem; margin-bottom: 8px; }
+.machine-capacity p + p { margin-top: 6px; }
+.drawing-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(300px,100%),1fr)); gap: 30px; }
+.drawing-grid figure { max-width: 650px; }
+.drawing-grid figure img { width: 100%; height: auto; max-height: 560px; object-fit: contain; }
+.drawing-grid figcaption { padding: 11px 0 6px; font-weight: 750; }
+.drawing-grid figcaption a { display: flex; width: fit-content; margin-top: 6px; }
+.catalogue-entry { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; padding-block: 22px; border-top: 1px solid var(--line); }
+.catalogue-entry p { margin-top: 7px; }
+.machine-library > .layout > a { margin-top: 16px; }
+
+.machine-gallery .gallery-card { display: grid; align-content: start; grid-template-rows: minmax(0, 1fr) auto; background: var(--paper); color: var(--ink); }
+.machine-gallery .gallery-card::after { display: none; }
+.machine-gallery-photo { display: grid; place-items: center; padding: 17px; min-height: 240px; }
+.machine-gallery .gallery-card img { position: static; width: 100%; height: clamp(205px, 23vw, 350px); object-fit: contain; }
+.machine-gallery .gallery-info { padding: 16px clamp(16px, 3vw, 33px); background: var(--white); }
+.machine-gallery .gallery-info a { color: var(--blue); margin-top: 8px; }
+
+.product-lightbox { border: 0; padding: 0; margin: auto; width: min(1180px,calc(100vw - 22px)); max-width: none; max-height: calc(100dvh - 22px); background: var(--white); color: var(--ink); }
+.product-lightbox[open] { display: grid; grid-template-rows: auto minmax(0,1fr); height: min(880px,calc(100dvh - 22px)); }
+.product-lightbox::backdrop { background: #080f25dc; }
+.product-lightbox:fullscreen, .product-lightbox.lightbox-full { width: 100%; height: 100%; max-height: none; }
+.lightbox-toolbar { display: flex; flex-wrap: wrap; gap: 10px 18px; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.lightbox-toolbar h2 { font-size: clamp(.95rem,2.1vw,1.2rem); }
+.lightbox-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.lightbox-actions button { background: var(--paper); color: var(--blue); border: 1px solid var(--line); min-height: 40px; min-width: 40px; padding: 4px 9px; }
+.lightbox-actions output { min-width: 40px; text-align: center; font-size: .85rem; }
+.lightbox-actions button:last-child { background: var(--blue); border-color: var(--blue); color: white; font-weight: 750; }
+.lightbox-canvas { overflow: auto; height: 100%; background: var(--paper); padding: 10px; }
+.lightbox-canvas img { max-width: none; height: auto; width: var(--lightbox-width, 100%); margin-inline: auto; }
+.lightbox-canvas:not([data-zoomed]) img { width: auto; max-width: 100%; max-height: 100%; }
+@media (max-width: 640px) {
+  .machine-intro-grid { grid-template-columns: 1fr; gap: 28px; }
+  .machine-intro-copy { grid-row: 1; }
+  .machine-main-photo img { height: min(370px, 94vw); }
+  .machine-breadcrumb { padding-bottom: 18px; }
+  .machine-card-photo img { height: min(295px, 75vw); }
+  .machine-gallery .gallery-card img { height: 235px; }
+  .machine-gallery .gallery-info h3 { font-size: 1rem; }
+  .lightbox-toolbar { gap: 8px; padding: 9px; }
+  .lightbox-actions button { min-height: 44px; }
+}
+

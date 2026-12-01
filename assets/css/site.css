@@ -91,10 +91,33 @@ a:focus-visible, button:focus-visible { outline: 3px solid #d88b00; outline-offs
 .hero-picture.is-active { opacity: 1; }
 .hero-picture img { object-fit: cover; object-position: var(--hero-desktop-position); transform: scale(1.035); transition: transform 6s ease-out; }
 .hero-picture.is-active img { transform: scale(1); }
-.hero-picture { --hero-left: .54; --hero-middle: .27; --hero-right: .08; --hero-shade-stop: 23%; }
-.hero-picture[data-tone="grain"] { --hero-left: .59; --hero-middle: .32; --hero-right: .09; }
-.hero-picture[data-tone="production"] { --hero-left: .56; --hero-middle: .25; --hero-right: .08; --hero-shade-stop: 33%; }
-.hero-picture::after { content: ""; background:
+.hero-picture {
+  --hero-left: .38;
+  --hero-middle: .30;
+  --hero-right: .05;
+  --hero-shade-stop: 27%;
+  --hero-mobile-left: .60;
+  --hero-mobile-right: .30;
+  --hero-mobile-copy: .29;
+}
+.hero-picture[data-tone="corporate"] {
+  --hero-left: .62;
+  --hero-middle: .47;
+  --hero-right: .09;
+  --hero-shade-stop: 33%;
+  --hero-mobile-left: .65;
+  --hero-mobile-right: .40;
+  --hero-mobile-copy: .34;
+}
+.hero-picture[data-tone="machinery"] {
+  --hero-left: .25;
+  --hero-middle: .23;
+  --hero-right: .04;
+  --hero-mobile-left: .57;
+  --hero-mobile-right: .34;
+  --hero-mobile-copy: .34;
+}
+.hero-picture[data-tone="engineering"] { --hero-left: .35; --hero-middle: .35; --hero-right: .06; --hero-mobile-copy: .37; }.hero-picture::after { content: ""; background:
   linear-gradient(90deg, rgb(8 15 37 / var(--hero-left)) 0 var(--hero-shade-stop), rgb(8 15 37 / var(--hero-middle)) 58%, rgb(8 15 37 / var(--hero-right)) 91%),
   linear-gradient(0deg, #080f2547, transparent 33%);
 }
@@ -312,7 +335,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #d88b00; outline-offs
   .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .hero-copy { max-width: 90%; }
   :is(.hero, :lang(en) .hero) h1 { font-size: clamp(2.8rem, 6.7vw, 4.3rem); }
-  .hero-picture::after { background: linear-gradient(90deg, rgb(8 15 37 / var(--hero-left)) 0 28%, #080f2555 65%, #080f2526); }
+  .hero-picture::after { background: linear-gradient(90deg, rgb(8 15 37 / max(.49, var(--hero-left))) 0 30%, #080f2563 67%, #080f2526); }
   .about-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
   .about-copy { grid-area: 2/1; padding: 0; }
   .about-photo-1 { grid-area: 3/1; }
@@ -333,8 +356,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #d88b00; outline-offs
   }
   .hero { min-height: max(635px, 100svh); --tab: 71px; --step: 18px; }
   .hero-picture img { object-position: var(--hero-mobile-position); }
-  .hero-picture::after { background: linear-gradient(180deg, transparent 18%, #080f253d 34% 58%, transparent 73%), linear-gradient(90deg, #080f258f 0%, #080f2573 48%, #080f2542), linear-gradient(0deg, #080f2547, transparent 38%); }
-  .hero-picture[data-tone="grain"]::after { background: linear-gradient(180deg, transparent 18%, #080f253d 34% 58%, transparent 73%), linear-gradient(90deg, #080f25a8, #080f258a 50%, #080f2559), linear-gradient(0deg, #080f2547, transparent 38%); }
+  .hero-picture::after { background: linear-gradient(180deg, transparent 15%, rgb(8 15 37 / var(--hero-mobile-copy)) 30% 62%, transparent 77%), linear-gradient(90deg, rgb(8 15 37 / var(--hero-mobile-left)), rgb(8 15 37 / var(--hero-mobile-right))), linear-gradient(0deg, #080f2547, transparent 38%); }
   .hero-body { padding-block: calc(var(--header) + 35px) calc(var(--tab) + 2 * var(--step) + 85px); }
   .hero-body .eyebrow { margin-bottom: 17px; }
   .hero-copy { max-width: 100%; }
@@ -381,3 +403,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid #d88b00; outline-offs
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+.about[data-prestige] .about-photo-2 img { object-position: 78% 50%; }
+.about[data-prestige] .about-photo-3 img { object-position: 26% 48%; }
+.gallery-card[data-subject="pack"] img { object-position: 75% center; }
+.gallery-card[data-subject="production"] img { object-position: 72% center; }

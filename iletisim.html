@@ -2,6 +2,7 @@
 <html lang="tr" class="no-js">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.replace("no-js","js");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>İletişim | Kayabaş Makina</title>
 <meta name="description" content="Makine ve üretim ihtiyaçlarınızla ilgili bilgi veya teklif almak için bize ulaşın.">
@@ -10,13 +11,19 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="İletişim | Kayabaş Makina">
 <meta property="og:description" content="Makine ve üretim ihtiyaçlarınızla ilgili bilgi veya teklif almak için bize ulaşın.">
-<meta property="og:image" content="assets/images/hero-production.webp">
+<meta name="application-version" content="2.7.0">
+<meta property="og:url" content="https://bartsscreative.github.io/kayabas-makina/iletisim.html">
+<meta property="og:image" content="https://bartsscreative.github.io/kayabas-makina/assets/images/hero-production.webp">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale" content="tr_TR">
 <link rel="alternate" hreflang="tr" href="iletisim.html">
 <link rel="alternate" hreflang="en" href="en/iletisim.html">
 <link rel="icon" type="image/png" href="assets/logo/kayabas-emblem.png">
 <link rel="stylesheet" href="assets/fonts/manrope.css">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/motion.css">
+<link rel="stylesheet" href="assets/css/contact.css">
+<script src="assets/js/contact.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 </head>
 <body>
@@ -27,26 +34,59 @@
   <nav class="navigation" id="navigation" aria-label="Ana menü">
     <ul><li><a href="index.html">Ana Sayfa</a></li><li><a href="kurumsal.html">Kurumsal</a></li><li><a href="urunlerimiz.html">Ürünlerimiz</a></li><li><a href="galeri.html">Galeri</a></li><li><a href="iletisim.html" aria-current="page">İletişim</a></li></ul>
     <div class="languages" role="group" aria-label="Dil seçimi"><span aria-current="true" lang="tr">TR</span><a lang="en" hreflang="en" href="en/iletisim.html" aria-label="English">EN</a></div>
-    <a class="button quote" href="iletisim.html#teklif">Teklif Alın <svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#diagonal"/></svg></a>
+    <a class="button quote" href="iletisim.html?type=quote#teklif">Teklif Alın <svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#diagonal"/></svg></a>
   </nav>
 </div></header>
-<main id="main" tabindex="-1"><section class="subhero"><div class="subhero-media" aria-hidden="true"><picture><source media="(max-width: 640px)" srcset="assets/images/hero-production-640.webp"><img src="assets/images/hero-production.webp" width="1983" height="793" alt="" fetchpriority="high" decoding="async"></picture></div><div class="layout subhero-content">
+<main id="main" tabindex="-1"><section class="subhero contact-hero"><div class="subhero-media" aria-hidden="true"><picture><source media="(max-width: 640px)" srcset="assets/images/hero-production-640.webp"><img src="assets/images/hero-production.webp" width="1983" height="793" alt="" fetchpriority="high" decoding="async"></picture></div><div class="layout subhero-content">
     <nav class="breadcrumb" aria-label="Sayfa yolu"><a href="index.html">Ana Sayfa</a> <span aria-hidden="true">/</span> <span aria-current="page">İletişim</span></nav>
-    <h1>İletişim</h1>
-  </div><span class="image-label">Temsili görsel</span></section><section class="section contact-section" id="teklif"><div class="layout contact-grid">
-    <div data-reveal><p class="eyebrow">İletişim</p><h2>Projenizi konuşalım.</h2><p>Makine ve üretim ihtiyaçlarınızla ilgili bilgi veya teklif almak için bize ulaşın.</p>
-      <div class="contact-method"><span><svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#pin"/></svg></span><div><h3>Konum</h3><address>Sanayi Mahallesi, 60099. Cadde No:2, 27110 Şehitkamil / Gaziantep, Türkiye</address><a class="plain-link" href="https://www.google.com/maps/search/?api=1&query=Sanayi%20Mahallesi%2C%2060099.%20Cadde%20No%3A2%2C%2027110%20%C5%9Eehitkamil%20%2F%20Gaziantep%2C%20T%C3%BCrkiye">Yol tarifi <svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#diagonal"/></svg></a></div></div>
-      <div class="contact-method"><span><svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#instagram"/></svg></span><div><h3>Instagram</h3><a class="plain-link" href="https://www.instagram.com/makinakayabas/">@makinakayabas <svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#diagonal"/></svg></a></div></div>
-      
+    <h1>İletişim</h1><p>Üretiminiz için birlikte düşünelim.</p>
+  </div><span class="image-label">Temsili görsel</span></section><section class="section contact-editorial" aria-label="Doğrudan iletişim"><div class="layout contact-editorial-grid">
+    <div class="contact-summary">
+      <h2>Doğrudan iletişim</h2><p>Makine seçimi, teknik bilgi veya fiyat teklifi için ekibimize ulaşın.</p>
+      <dl>
+        <div><dt><svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#mail"/></svg>E-posta</dt><dd><a class="contact-email" href="mailto:info@kayabasmakina.com">info@kayabasmakina.com</a></dd></div>
+        <div><dt><svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#pin"/></svg>Firma adresi</dt><dd><address>Sanayi Mahallesi, 60099. Cadde No:2, 27110 Şehitkamil / Gaziantep, Türkiye</address><a class="plain-link" href="#konum">Konum ve yol tarifi</a></dd></div>
+        <div><dt>Sosyal medya</dt><dd><ul class="social-links"><li><a href="https://www.instagram.com/makinakayabas/"><svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#instagram"/></svg><span>Instagram</span></a></li><li><a href="https://www.facebook.com/kayabasmakina/"><svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#facebook"/></svg><span>Facebook</span></a></li></ul></dd></div>
+      </dl>
     </div>
-    <div class="request-panel" data-reveal><div class="request-icon"><svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#message"/></svg></div><h3>Teklif ve teknik bilgi</h3><p>Instagram üzerinden yazarken ilgilendiğiniz ürün grubunu, üretim ihtiyacınızı ve varsa mevcut hat bilgilerini paylaşabilirsiniz.</p><a class="button " href="https://www.instagram.com/makinakayabas/">Instagram’da iletişime geçin <svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#diagonal"/></svg></a><a class="privacy-link" href="gizlilik.html#kvkk">KVKK</a></div>
-  </div></section></main>
+    <div class="contact-request" id="teklif" aria-labelledby="request-title">
+      <h2 id="request-title">Talebinizi hazırlayın</h2>
+      <p id="request-help">Buton e-posta uygulamanızı bir taslakla açar. Taslağı inceleyip uygulamanızdan gönderin.</p>
+      <form data-request hidden action="mailto:info@kayabasmakina.com" aria-describedby="request-help" data-empty="Lütfen bu alanı doldurun." data-limit="Taslak e-posta uygulamanız için fazla uzun. Mesajı kısaltın veya doğrudan e-posta yazın.">
+        <p class="request-required">* Zorunlu alanlar</p>
+        <div class="request-fields">
+          
+    <label><span>Ad Soyad *</span><input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+          
+    <label><span>Firma Adı</span><input name="firm" type="text" autocomplete="organization" maxlength="100" ></label>
+          
+    <label><span>E-posta *</span><input name="email" type="email" autocomplete="email" maxlength="140" required></label>
+          
+    <label><span>Telefon</span><input name="phone" type="tel" autocomplete="tel" maxlength="40" ></label>
+          <label><span>İlgilenilen Makine</span><select name="model"><option value="KCE-400">KCE-400 C Elevator</option><option value="KTM-150">KTM-150 Taş Makinası</option><option value="KCA-150">KCA-150 Fıstık Çıtlak Ayırıcı</option><option value="general" selected>Genel Bilgi</option></select></label>
+          <label><span>Talep Türü</span><select name="type"><option value="quote">Fiyat Teklifi</option><option value="technical">Teknik Bilgi</option><option value="general" selected>Genel İletişim</option></select></label>
+          <label class="request-message"><span>Mesaj *</span><textarea name="message" rows="5" maxlength="1000" required></textarea></label>
+        </div>
+        <p class="request-status" role="status"></p>
+        <button class="button" type="submit">E-posta Talebi Oluştur <svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#mail"/></svg></button>
+      </form>
+      <div class="request-links"><a href="mailto:info@kayabasmakina.com">Doğrudan e-posta yazın</a><a href="gizlilik.html#kvkk">KVKK</a></div>
+    </div>
+  </div></section>
+  <section class="section contact-location" id="konum" aria-labelledby="location-title"><div class="layout contact-location-grid">
+    <div><h2 id="location-title">Konum ve yol tarifi</h2><p>Mevcut adresi Google Maps’te açın.</p></div>
+    <div class="contact-location-address"><svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#pin"/></svg><address>Sanayi Mahallesi, 60099. Cadde No:2, 27110 Şehitkamil / Gaziantep, Türkiye</address></div>
+    <a class="button outline" href="https://www.google.com/maps/search/?api=1&amp;query=Sanayi%20Mahallesi%2C%2060099.%20Cadde%20No%3A2%2C%2027110%20%C5%9Eehitkamil%20%2F%20Gaziantep%2C%20T%C3%BCrkiye">Yol tarifi <svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#diagonal"/></svg></a>
+  </div></section><section class="band cta contact-cta"><div class="band-media" aria-hidden="true"><picture><source media="(max-width: 640px)" srcset="assets/images/hero-production-640.webp"><img src="assets/images/hero-production.webp" width="1983" height="793" alt="" loading="lazy" decoding="async"></picture></div>
+    <div class="layout cta-inner"><h2>Üretiminiz için birlikte düşünelim.</h2><div class="actions"><a class="button " href="#teklif">Teklif Alın <svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#diagonal"/></svg></a><a class="button ghost" href="mailto:info@kayabasmakina.com">Bizimle İletişime Geçin <svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#diagonal"/></svg></a></div></div>
+    <span class="image-label">Temsili görsel</span>
+  </section></main>
 <footer class="footer"><div class="layout">
   <div class="footer-grid">
-    <div><a class="footer-brand" href="index.html"><img src="assets/logo/kayabas-horizontal.png" alt="Kayabaş Makina" width="765" height="210"></a><p>Kayabaş Makina, makine imalatı ve endüstriyel üretim alanında faaliyet gösteren bir firmadır.</p><a class="plain-link" href="https://www.instagram.com/makinakayabas/"><svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#instagram"/></svg> @makinakayabas</a></div>
-    <div><h2>Ürün Grupları</h2><a href="urunler/paketleme-makineleri.html">Paketleme Makineleri</a><a href="urunler/tahil-isleme.html">Tahıl İşleme ve Taşıma Ekipmanları</a><a href="urunler/uretim-sistemleri.html">Üretim Sistemleri</a></div>
-    <div><h2>Kurumsal</h2><a href="kurumsal.html">Kurumsal</a><a href="urunlerimiz.html">Ürünlerimiz</a><a href="galeri.html">Galeri</a><a href="iletisim.html">İletişim</a></div>
-    <div><h2>İletişim</h2><address>Sanayi Mahallesi, 60099. Cadde No:2, 27110 Şehitkamil / Gaziantep, Türkiye</address><a class="plain-link" href="https://www.google.com/maps/search/?api=1&query=Sanayi%20Mahallesi%2C%2060099.%20Cadde%20No%3A2%2C%2027110%20%C5%9Eehitkamil%20%2F%20Gaziantep%2C%20T%C3%BCrkiye">Yol tarifi <svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#diagonal"/></svg></a></div>
+    <div><a class="footer-brand" href="index.html"><img src="assets/logo/kayabas-horizontal.png" alt="Kayabaş Makina" width="765" height="210"></a><p>Kayabaş Makina, makine imalatı ve endüstriyel üretim alanında faaliyet gösteren bir firmadır.</p><ul class="social-links"><li><a href="https://www.instagram.com/makinakayabas/"><svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#instagram"/></svg><span>Instagram</span></a></li><li><a href="https://www.facebook.com/kayabasmakina/"><svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#facebook"/></svg><span>Facebook</span></a></li></ul></div>
+    <div><h2>Ürünlerimiz</h2><a href="urunler/kce-400.html">KCE-400 C Elevator</a><a href="urunler/ktm-150.html">KTM-150 Taş Makinası</a><a href="urunler/kca-150.html">KCA-150 Fıstık Çıtlak Ayırıcı</a></div>
+    <div><h2>Kurumsal</h2><a href="index.html">Ana Sayfa</a><a href="kurumsal.html">Kurumsal</a><a href="urunlerimiz.html">Ürünlerimiz</a><a href="galeri.html">Galeri</a><a href="iletisim.html">İletişim</a></div>
+    <div><h2>İletişim</h2><address>Sanayi Mahallesi, 60099. Cadde No:2, 27110 Şehitkamil / Gaziantep, Türkiye</address><a class="plain-link" href="https://www.google.com/maps/search/?api=1&query=Sanayi%20Mahallesi%2C%2060099.%20Cadde%20No%3A2%2C%2027110%20%C5%9Eehitkamil%20%2F%20Gaziantep%2C%20T%C3%BCrkiye">Yol tarifi <svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#diagonal"/></svg></a><a href="mailto:info@kayabasmakina.com">E-posta · info@kayabasmakina.com</a></div>
   </div>
   <div class="footer-bottom"><p>© 2026 Kayabaş Makina. Tüm hakları saklıdır.</p><div><a href="gizlilik.html">Gizlilik</a><a href="gizlilik.html#kvkk">KVKK</a></div><a href="https://www.bartss.com">Design &amp; Development by <strong>Bartss Creative Studio</strong></a></div>
 </div></footer><a class="back-top js-only" href="#top" aria-label="Yukarı çık"><svg width="20" height="20" aria-hidden="true" ><use href="assets/icons/symbols.svg#up"/></svg></a>
